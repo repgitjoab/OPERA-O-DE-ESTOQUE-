@@ -326,6 +326,64 @@
   @media (min-width:1180px){
     .layout-grid{grid-template-columns:420px 1fr}
   }
+  /* ---- Catálogo de Acessórios ---- */
+  .cat-open{width:100%;display:flex;align-items:center;gap:12px;padding:14px 16px;border:1px solid var(--line);border-radius:var(--r);background:linear-gradient(120deg,#c9a13b,#e3c062);color:#1a1405;font-family:inherit;font-size:15px;font-weight:750;cursor:pointer;box-shadow:var(--shadow);margin-bottom:16px;text-align:left}
+  .cat-open small{display:block;font-size:11.5px;font-weight:500;opacity:.8;margin-top:2px}
+  .cat-open .go{margin-left:auto;font-size:20px}
+  .cat-modal{position:fixed;inset:0;z-index:95;background:var(--paper);display:none;flex-direction:column}
+  .cat-modal.show{display:flex}
+  .cat-bar{display:flex;align-items:center;gap:10px;padding:calc(var(--safe-top) + 10px) 14px 10px;background:linear-gradient(120deg,var(--ink),var(--ink-2));color:#fff}
+  .cat-bar b{font-size:15px}
+  .cat-bar small{display:block;font-size:10.5px;color:#9fb4cf;font-weight:400}
+  .cat-back{width:38px;height:38px;border-radius:50%;border:none;background:rgba(255,255,255,.14);color:#fff;font-size:18px;cursor:pointer;flex:0 0 auto}
+  .cat-scroll{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch}
+  .cat-inner{max-width:1100px;margin:0 auto;padding:14px 14px calc(var(--safe-bot) + 90px)}
+  .cat-sec{font-size:12px;font-weight:700;color:var(--slate);text-transform:uppercase;letter-spacing:.5px;margin:18px 2px 10px}
+  .cat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+  .vcard{background:var(--white);border:1px solid var(--line);border-radius:14px;overflow:hidden;cursor:pointer;box-shadow:var(--shadow);display:flex;flex-direction:column;font-family:inherit;color:var(--text);text-align:left;padding:0}
+  .vcard:active{transform:scale(.98)}
+  .vimg{aspect-ratio:838/335;background:#e9edf2 center/cover no-repeat;display:grid;place-items:center;font-size:30px;color:#8a99ab}
+  [data-theme="dark"] .vimg{background-color:#1c2638}
+  .vinfo{padding:9px 11px 11px}
+  .vinfo b{display:block;font-size:14.5px}
+  .vinfo small{font-size:11.5px;color:var(--slate)}
+  .vinfo .ok{color:var(--ok);font-weight:700}
+  .vchips{display:flex;flex-wrap:wrap;gap:8px}
+  .vchip{border:1px solid var(--line);background:var(--white);color:var(--text);border-radius:20px;padding:8px 13px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit}
+  .vchip span{color:var(--slate);font-weight:500}
+  .cat-hero{border-radius:14px;overflow:hidden;background:#e9edf2 center/cover no-repeat;aspect-ratio:838/335;max-height:240px;width:100%;margin-bottom:12px}
+  .cat-tools{position:sticky;top:0;z-index:5;background:var(--paper);padding:8px 0 10px;display:flex;flex-direction:column;gap:8px}
+  .cat-tools input[type=text]{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;font-size:16px;background:var(--white);color:var(--text);font-family:inherit}
+  .cat-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .cat-row label{font-size:12.5px;color:var(--slate);display:flex;align-items:center;gap:6px;cursor:pointer}
+  .cat-row .mchip{flex:0 0 auto;padding:6px 11px;font-size:12px;min-width:0}
+  .cat-lines{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+  .cat-lines::-webkit-scrollbar{display:none}
+  .lchip{flex:0 0 auto;border:1px solid var(--line);background:var(--white);color:var(--text);border-radius:16px;padding:6px 11px;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit;white-space:nowrap}
+  .lchip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+  [data-theme="dark"] .lchip.on{background:var(--brand);border-color:var(--brand)}
+  .cat-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
+  .acard{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;gap:12px;align-items:flex-start}
+  .acard.tap{cursor:pointer}
+  .acard.tap:active{background:var(--brand-soft)}
+  .aico{width:46px;height:46px;border-radius:10px;background:var(--brand-soft);display:grid;place-items:center;font-size:22px;flex:0 0 auto}
+  .abody{flex:1;min-width:0}
+  .abody .ad{font-size:14px;font-weight:650;line-height:1.3}
+  .abody .ap{font-size:11.5px;color:var(--slate);margin-top:3px;font-family:ui-monospace,Menlo,monospace}
+  .abody .aa{font-size:11.5px;color:var(--slate);margin-top:4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .abody .tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+  .tg{font-size:10.5px;font-weight:700;border-radius:6px;padding:2px 7px;background:var(--paper);color:var(--slate)}
+  .tg.est{background:var(--ok-soft);color:var(--ok)}
+  .tg.sem{background:var(--bad-soft);color:var(--bad)}
+  .tg.pro{background:#fff4d6;color:#8a6200}
+  [data-theme="dark"] .tg.pro{background:#3a2f12;color:#f0c75e}
+  .aprice{text-align:right;flex:0 0 auto}
+  .aprice b{display:block;font-size:15px;color:var(--ok)}
+  .aprice small{font-size:10.5px;color:var(--slate);display:block}
+  .aprice .ref{color:var(--slate);font-size:13px;font-weight:600}
+  .cat-empty{text-align:center;color:var(--slate);padding:40px 10px;font-size:14px}
+  .cat-note{font-size:11.5px;color:var(--mist);margin:14px 2px 0}
+  @media (min-width:860px){.cat-inner{padding:20px 22px 60px}.cat-grid{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}}
 </style>
 </head>
 <body>
@@ -367,6 +425,8 @@
         </div>
       </div>
 
+      <button class="cat-open" type="button" onclick="abrirCatalogo()"><span style="font-size:24px">🚗</span><span>Catálogo de Acessórios<small>Escolha o veículo e veja o que serve nele</small></span><span class="go">›</span></button>
+
       <!-- Search -->
       <div class="card search-card hidden" id="cardSearch">
         <div class="card-b" style="padding:14px">
@@ -401,6 +461,12 @@
 <!-- Botão flutuante do orçamento -->
 <div class="orc-fab" id="orcFab" onclick="abrirOrcamento()">
   🧾 Ir para orçamento <span class="orc-count" id="orcCount">0</span>
+</div>
+
+<!-- Catálogo de acessórios -->
+<div class="cat-modal" id="catModal">
+  <div class="cat-bar"><button class="cat-back" onclick="catVoltar()" aria-label="Voltar">←</button><b id="catTitulo">Catálogo de Acessórios</b></div>
+  <div class="cat-scroll" id="catScroll"><div class="cat-inner" id="catInner"></div></div>
 </div>
 
 <!-- Modal de orçamento -->
@@ -988,6 +1054,125 @@ function showAtualizacao(ts){
     $('cardEmptyState').classList.remove('hidden');
   }
 })();
+/* ---------- Catálogo de Acessórios Chevrolet ---------- */
+const CAT_IMG_B='https://www.chevrolet.com.br/content/dam/chevrolet/south-america/brazil/portuguese/index/visid/home/';
+const CAT_IMG={
+  'onix':CAT_IMG_B+'01-images/tab/02-images/onix-my27-portfolio.jpg?imwidth=800',
+  'onix-plus':CAT_IMG_B+'01-images/tab/02-images/onixplus.jpg?imwidth=800',
+  'tracker':CAT_IMG_B+'01-images/tab/02-images/tracker.jpg?imwidth=800',
+  'spin':CAT_IMG_B+'01-images/tab/04-images/spin.jpeg?imwidth=800',
+  'sonic':CAT_IMG_B+'01-images/tab/04-images/sonic-desk.jpg?imwidth=800',
+  'equinox':CAT_IMG_B+'01-images/tab/01-images/equinox-portfolio-selo.jpg?imwidth=800',
+  'trailblazer':CAT_IMG_B+'01-images/tab/01-images/trailblazer-2027-scroller-desk.png?imwidth=800',
+  's10':CAT_IMG_B+'03-images/s10-scroller.jpeg?imwidth=800',
+  'montana':CAT_IMG_B+'01-images/tab/04-images/carrocel-card.jpg?imwidth=800',
+  'silverado':'https://www.chevrolet.com.br/content/dam/chevrolet/south-america/brazil/portuguese/index/portable-navigation/jellys/01-images/silverado-scroll.png?imwidth=800',
+  'captiva':CAT_IMG_B+'01-images/tab/01-images/captiva-ev-desk.jpg?imwidth=800',
+  'spark':CAT_IMG_B+'01-images/tab/01-images/Spark-Carrossel-Desk.jpg?imwidth=800',
+  'blazer-ev':CAT_IMG_B+'01-images/tab/01-images/blazer.jpg?imwidth=800'
+};
+const CAT_ICO=[[/tapete/i,'🧽'],[/pel[ií]cula/i,'🛡️'],[/friso|aplique|emblema|adesivo|saia|soleira|calha/i,'✨'],[/roda|calota|trava de roda/i,'🛞'],
+  [/chave/i,'🔑'],[/escapamento|ponteira/i,'💨'],[/rack|bagageiro|suporte|bike/i,'🧳'],[/ca[çc]amba|capota|santo ant|estribo|protetor de c[aá]rter/i,'🛻'],
+  [/farol|lanterna|ilumina|led/i,'💡'],[/c[aâ]mera|sensor|alarme|r[aá]dio|multim|carregador|som/i,'📟'],[/pet/i,'🐾'],[/engate/i,'🔗'],
+  [/banco|revestimento|capa/i,'💺'],[/rede|organiz|bolsa|porta-malas|cobertura/i,'🧺'],[/retrovisor/i,'🪞'],[/acessibil/i,'♿']];
+const CAT={data:null,veic:null,linha:'',busca:'',soEst:false,margem:30,icms:19};
+function catEsc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function catIco(l){for(const[rx,ic]of CAT_ICO)if(rx.test(l))return ic;return '🔧';}
+function catEstoque(pn){
+  const recs=INDEX[norm(pn)];if(!recs||!recs.length)return null;
+  const porEmp={};let custo=0,pis=false,tabela=0;
+  recs.forEach(r=>{const e=r.empresa||'';porEmp[e]=Math.max(porEmp[e]||0,r.quantidade||0);custo=Math.max(custo,r.custo||0);tabela=Math.max(tabela,r.tabela||0);pis=pis||r.pisCofins;});
+  const qtd=Object.values(porEmp).reduce((s,q)=>s+q,0);
+  return {qtd,custo,pis,tabela};
+}
+function catPreco(e){
+  if(!e||!(e.custo>0))return null;
+  const div=1-CAT.icms/100-(e.pis?9.25:0)/100-CAT.margem/100;
+  return div>0?e.custo/div:null;
+}
+async function abrirCatalogo(){
+  $('catModal').classList.add('show');document.body.style.overflow='hidden';
+  if(!CAT.data){
+    $('catInner').innerHTML='<div class="cat-empty">Carregando catálogo…</div>';
+    try{
+      const r=await fetch('acessorios.json?v='+Date.now(),{cache:'no-store'});
+      if(!r.ok)throw new Error('HTTP '+r.status);
+      CAT.data=await r.json();
+      try{localStorage.setItem('catAcessorios',JSON.stringify(CAT.data));}catch(e){}
+    }catch(e){
+      try{CAT.data=JSON.parse(localStorage.getItem('catAcessorios')||'null');}catch(_){}
+      if(!CAT.data){$('catInner').innerHTML='<div class="cat-empty">Não consegui carregar o catálogo. Verifique a internet e tente de novo.</div>';return;}
+    }
+  }
+  CAT.veic?catVeiculo(CAT.veic):catHome();
+}
+function fecharCatalogo(){$('catModal').classList.remove('show');document.body.style.overflow='';}
+function catVoltar(){if(CAT.veic){CAT.veic=null;catHome();}else fecharCatalogo();}
+function catContagem(k){
+  let tot=0,est=0;
+  for(const it of CAT.data.itens)if(it.v.includes(k)){tot++;const e=catEstoque(it.p);if(e&&e.qtd>0)est++;}
+  return {tot,est};
+}
+function catHome(){
+  $('catTitulo').innerHTML='Catálogo de Acessórios<small>'+catEsc(CAT.data.politica)+'</small>';
+  const atuais=CAT.data.veiculos.filter(v=>v.atual&&v.k!=='universal'),antigos=CAT.data.veiculos.filter(v=>!v.atual||v.k==='universal');
+  const card=v=>{const c=catContagem(v.k),img=CAT_IMG[v.k];
+    return `<button class="vcard" onclick="catVeiculo('${v.k}')"><div class="vimg" ${img?`style="background-image:url('${img}')"`:''}>${img?'':'🚗'}</div>
+      <div class="vinfo"><b>${catEsc(v.n)}</b><small>${c.tot} acessórios · <span class="ok">${c.est} em estoque</span></small></div></button>`;};
+  const chip=v=>{const c=catContagem(v.k);return `<button class="vchip" onclick="catVeiculo('${v.k}')">${catEsc(v.n)} <span>${c.tot}${c.est?` · ${c.est} em est.`:''}</span></button>`;};
+  $('catInner').innerHTML=`<div class="cat-sec">Escolha o veículo</div><div class="cat-grid">${atuais.map(card).join('')}</div>
+    <div class="cat-sec">Linha anterior e outros</div><div class="vchips">${antigos.map(chip).join('')}</div>
+    <p class="cat-note">Fotos: site oficial Chevrolet. Itens e aplicações: ${catEsc(CAT.data.politica)}. Preço calculado sobre o custo do nosso estoque.</p>`;
+  $('catScroll').scrollTop=0;
+}
+function catVeiculo(k){
+  CAT.veic=k;CAT.linha='';CAT.busca='';
+  const v=CAT.data.veiculos.find(x=>x.k===k);
+  $('catTitulo').innerHTML=catEsc(v?v.n:k)+'<small>Acessórios que servem neste veículo</small>';
+  const linhas=[...new Set(CAT.data.itens.filter(it=>it.v.includes(k)).map(it=>it.l||'Outros'))].sort((a,b)=>a.localeCompare(b,'pt'));
+  const img=CAT_IMG[k];
+  $('catInner').innerHTML=`${img?`<div class="cat-hero" style="background-image:url('${img}')"></div>`:''}
+    <div class="cat-tools">
+      <input type="text" id="catBusca" placeholder="Buscar acessório, código ou versão" autocomplete="off" oninput="CAT.busca=this.value;catLista()">
+      <div class="cat-row">
+        <label><input type="checkbox" id="catSoEst" ${CAT.soEst?'checked':''} onchange="CAT.soEst=this.checked;catLista()"> Só com estoque</label>
+        <span style="font-size:12.5px;color:var(--slate);margin-left:auto">Margem</span>
+        ${[20,25,30,35,40].map(m=>`<button class="mchip ${m===CAT.margem?'on':''}" onclick="CAT.margem=${m};document.querySelectorAll('#catModal .mchip').forEach(b=>b.classList.toggle('on',b===this));catLista()">${m}%</button>`).join('')}
+      </div>
+      <div class="cat-lines"><button class="lchip on" data-l="" onclick="catLinha(this)">Todos</button>${linhas.map(l=>`<button class="lchip" data-l="${catEsc(l)}" onclick="catLinha(this)">${catIco(l)} ${catEsc(l)}</button>`).join('')}</div>
+    </div>
+    <div class="cat-list" id="catLista"></div>
+    <p class="cat-note">Preço = custo do estoque com ICMS ${CAT.icms}% e PIS/COFINS quando houver, na margem escolhida. Toque num item com estoque para abrir a calculadora completa e incluir no orçamento. Itens sem estoque mostram o preço público sugerido pela GM, só como referência.</p>`;
+  $('catScroll').scrollTop=0;catLista();
+}
+function catLinha(btn){CAT.linha=btn.dataset.l;document.querySelectorAll('.lchip').forEach(b=>b.classList.toggle('on',b===btn));catLista();}
+function catLista(){
+  const k=CAT.veic,q=norm(CAT.busca||'');
+  let its=CAT.data.itens.filter(it=>it.v.includes(k)&&(!CAT.linha||(it.l||'Outros')===CAT.linha));
+  if(q)its=its.filter(it=>norm(it.d+' '+it.p+' '+it.a+' '+it.l).includes(q));
+  let rows=its.map(it=>({it,e:catEstoque(it.p)}));
+  if(CAT.soEst)rows=rows.filter(r=>r.e&&r.e.qtd>0);
+  rows.sort((a,b)=>((b.e&&b.e.qtd>0)-(a.e&&a.e.qtd>0))||(a.it.l||'').localeCompare(b.it.l||'','pt')||a.it.d.localeCompare(b.it.d,'pt'));
+  const el=$('catLista');
+  if(!rows.length){el.innerHTML='<div class="cat-empty">Nenhum acessório com esse filtro.</div>';return;}
+  el.innerHTML=rows.map(({it,e})=>{
+    const tem=e&&e.qtd>0,preco=tem?catPreco(e):null;
+    const pr=it.pr?`<span class="tg pro">${catEsc(it.pr)}</span>`:'';
+    const price=tem?(preco?`<b>${money(preco)}</b><small>margem ${CAT.margem}%</small>`:'<small>sem custo</small>')
+      :(it.s?`<span class="ref">${money(it.s)}</span><small>sugerido GM</small>`:'');
+    return `<div class="acard ${tem?'tap':''}" ${tem?`onclick="catAbrirItem('${catEsc(it.p)}')"`:''}>
+      <div class="aico">${catIco(it.l)}</div>
+      <div class="abody"><div class="ad">${catEsc(it.d)}</div><div class="ap">PN ${catEsc(it.p)} · ${catEsc(it.l)}</div>
+        <div class="aa" title="${catEsc(it.a)}">${catEsc(it.a)}</div>
+        <div class="tags">${tem?`<span class="tg est">${fmtQty(e.qtd)} em estoque</span>`:'<span class="tg sem">Sem estoque</span>'}${pr}${it.m?`<span class="tg">${catEsc(it.m)}</span>`:''}</div></div>
+      <div class="aprice">${price}</div></div>`;
+  }).join('');
+}
+function catAbrirItem(pn){
+  fecharCatalogo();
+  $('searchInput').value=pn;lookup(pn);
+  setTimeout(()=>{if($('calcMargem'))setMargem(CAT.margem);},50);
+}
 </script>
 </body>
 </html>
