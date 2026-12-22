@@ -381,6 +381,9 @@
   .tg{font-size:10.5px;font-weight:700;border-radius:6px;padding:2px 7px;background:var(--paper);color:var(--slate)}
   .tg.est{background:var(--ok-soft);color:var(--ok)}
   .tg.sem{background:var(--bad-soft);color:var(--bad)}
+  .tg.eqv{background:#e0ecff;color:#1d4ed8}
+  [data-theme="dark"] .tg.eqv{background:#16294d;color:#93b4ff}
+  .abody .aq{font-size:11px;color:var(--brand);margin-top:4px;font-weight:600}
   .tg.pro{background:#fff4d6;color:#8a6200}
   [data-theme="dark"] .tg.pro{background:#3a2f12;color:#f0c75e}
   .aprice{text-align:right;flex:0 0 auto}
@@ -1092,6 +1095,8 @@ function catEstoque(pn){
   const qtd=Object.values(porEmp).reduce((s,q)=>s+q,0);
   return {qtd,custo,pis,tabela};
 }
+function catEqEst(it){for(const p of (it.eq||[])){const e=catEstoque(p);if(e&&e.qtd>0)return {p,e};}return null;}
+function catMes(m){return m?m.slice(5,7)+'/'+m.slice(0,4):'';}
 function catPreco(e){
   if(!e||!(e.custo>0))return null;
   const div=1-CAT.icms/100-(e.pis?9.25:0)/100-CAT.margem/100;
@@ -1117,7 +1122,7 @@ function fecharCatalogo(){$('catModal').classList.remove('show');document.body.s
 function catVoltar(){if(CAT.veic){CAT.veic=null;catHome();}else fecharCatalogo();}
 function catContagem(k){
   let tot=0,est=0;
-  for(const it of CAT.data.itens)if(it.v.includes(k)){tot++;const e=catEstoque(it.p);if(e&&e.qtd>0)est++;}
+  for(const it of CAT.data.itens)if(it.v.includes(k)){const e=catEstoque(it.p),tem=e&&e.qtd>0;if(it.fora&&!tem)continue;tot++;if(tem||catEqEst(it))est++;}
   return {tot,est};
 }
 function catHome(){
@@ -1149,7 +1154,7 @@ function catVeiculo(k){
       <div class="cat-lines"><button class="lchip on" data-l="" onclick="catLinha(this)">Todos</button>${linhas.map(l=>`<button class="lchip" data-l="${catEsc(l)}" onclick="catLinha(this)">${catIco(l)} ${catEsc(l)}</button>`).join('')}</div>
     </div>
     <div class="cat-list" id="catLista"></div>
-    <p class="cat-note">Preço = custo do estoque com ICMS ${CAT.icms}% e PIS/COFINS quando houver, na margem escolhida. Toque num item com estoque para abrir a calculadora completa e incluir no orçamento. Itens sem estoque mostram o preço público sugerido pela GM, só como referência.</p>`;
+    <p class="cat-note">Preço = custo do estoque com ICMS ${CAT.icms}% e PIS/COFINS quando houver, na margem escolhida. Toque num item com estoque (ou com equivalente em estoque) para abrir a calculadora completa e incluir no orçamento. Itens que saíram da política aparecem só enquanto tivermos estoque. Itens sem estoque mostram o preço público sugerido pela GM, só como referência.</p>`;
   $('catScroll').scrollTop=0;catLista();
 }
 function catLinha(btn){CAT.linha=btn.dataset.l;document.querySelectorAll('.lchip').forEach(b=>b.classList.toggle('on',b===btn));catLista();}
@@ -1157,21 +1162,25 @@ function catLista(){
   const k=CAT.veic,q=norm(CAT.busca||'');
   let its=CAT.data.itens.filter(it=>it.v.includes(k)&&(!CAT.linha||(it.l||'Outros')===CAT.linha));
   if(q)its=its.filter(it=>norm(it.d+' '+it.p+' '+it.a+' '+it.l).includes(q));
-  let rows=its.map(it=>({it,e:catEstoque(it.p)}));
-  if(CAT.soEst)rows=rows.filter(r=>r.e&&r.e.qtd>0);
-  rows.sort((a,b)=>((b.e&&b.e.qtd>0)-(a.e&&a.e.qtd>0))||(a.it.l||'').localeCompare(b.it.l||'','pt')||a.it.d.localeCompare(b.it.d,'pt'));
+  let rows=its.map(it=>{const e=catEstoque(it.p);return {it,e,eq:(e&&e.qtd>0)?null:catEqEst(it)};}).filter(r=>!r.it.fora||(r.e&&r.e.qtd>0));
+  if(CAT.soEst)rows=rows.filter(r=>(r.e&&r.e.qtd>0)||r.eq);
+  const ok=r=>(r.e&&r.e.qtd>0)||r.eq?1:0;
+  rows.sort((a,b)=>(ok(b)-ok(a))||(a.it.l||'').localeCompare(b.it.l||'','pt')||a.it.d.localeCompare(b.it.d,'pt'));
   const el=$('catLista');
   if(!rows.length){el.innerHTML='<div class="cat-empty">Nenhum acessório com esse filtro.</div>';return;}
-  el.innerHTML=rows.map(({it,e})=>{
-    const tem=e&&e.qtd>0,preco=tem?catPreco(e):null;
+  el.innerHTML=rows.map(({it,e,eq})=>{
+    const tem=e&&e.qtd>0,abre=tem?it.p:(eq?eq.p:null),preco=tem?catPreco(e):(eq?catPreco(eq.e):null);
     const pr=it.pr?`<span class="tg pro">${catEsc(it.pr)}</span>`:'';
-    const price=tem?(preco?`<b>${money(preco)}</b><small>margem ${CAT.margem}%</small>`:'<small>sem custo</small>')
+    const price=(tem||eq)?(preco?`<b>${money(preco)}</b><small>margem ${CAT.margem}%</small>`:'<small>sem custo</small>')
       :(it.s?`<span class="ref">${money(it.s)}</span><small>sugerido GM</small>`:'');
-    return `<div class="acard ${tem?'tap':''}" ${tem?`onclick="catAbrirItem('${catEsc(it.p)}')"`:''}>
+    const tags=tem?`<span class="tg est">${fmtQty(e.qtd)} em estoque</span>`:eq?`<span class="tg eqv">Equivalente em estoque: PN ${catEsc(eq.p)} · ${fmtQty(eq.e.qtd)} un</span>`:'<span class="tg sem">Sem estoque</span>';
+    const fora=it.fora?`<span class="tg">Saiu da política em ${catMes(it.fora)}</span>`:'';
+    const eqs=(it.eq||[]).length?`<div class="aq">Mesmo produto em outro código: ${it.eq.map(catEsc).join(', ')}</div>`:'';
+    return `<div class="acard ${abre?'tap':''}" ${abre?`onclick="catAbrirItem('${catEsc(abre)}')"`:''}>
       ${it.img?`<button class="afoto" onclick="event.stopPropagation();catZoom('${catEsc(it.img)}','${catEsc(it.d).replace(/'/g,'&#39;')}')"><img loading="lazy" src="https://http2.mlstatic.com/D_NQ_NP_${catEsc(it.img)}-O.webp" alt="" onerror="this.parentNode.outerHTML='<div class=&quot;aico&quot;>${catIco(it.l)}</div>'"></button>`:`<div class="aico">${catIco(it.l)}</div>`}
       <div class="abody"><div class="ad">${catEsc(it.d)}</div><div class="ap">PN ${catEsc(it.p)} · ${catEsc(it.l)}</div>
         <div class="aa" title="${catEsc(it.a)}">${catEsc(it.a)}</div>
-        <div class="tags">${tem?`<span class="tg est">${fmtQty(e.qtd)} em estoque</span>`:'<span class="tg sem">Sem estoque</span>'}${pr}${it.m?`<span class="tg">${catEsc(it.m)}</span>`:''}</div></div>
+        ${eqs}<div class="tags">${tags}${fora}${pr}${it.m?`<span class="tg">${catEsc(it.m)}</span>`:''}</div></div>
       <div class="aprice">${price}</div></div>`;
   }).join('');
 }
